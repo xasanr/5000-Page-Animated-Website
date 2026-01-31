@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>5000 Page Animated Website</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:Arial,sans-serif;
+  background:#000;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* NAV */
+#nav{
+  position:fixed;
+  top:10px;left:50%;
+  transform:translateX(-50%);
+  z-index:999;
+}
+button{
+  padding:10px 20px;
+  border:none;
+  background:#fff;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* PAGE */
+.page{
+  position:absolute;
+  width:100%;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  opacity:0;
+  transform:scale(0.7) rotateX(40deg);
+  transition:1s;
+}
+.page.active{
+  opacity:1;
+  transform:scale(1) rotateX(0);
+}
+
+/* ANIM */
+@keyframes pulse{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.2)}
+  100%{transform:scale(1)}
+}
+@keyframes spin{
+  from{transform:rotate(0)}
+  to{transform:rotate(360deg)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="nav">
+  <button onclick="prev()">⬅</button>
+  <button onclick="next()">➡</button>
+</div>
+
+<script>
+var TOTAL = 5000;
+var current = 0;
+var pages = [];
+
+function rand(min,max){
+  return Math.floor(Math.random()*(max-min))+min;
+}
+
+for(var i=0;i<TOTAL;i++){
+  var p=document.createElement("div");
+  p.className="page";
+  p.style.background=
+    "linear-gradient("+rand(0,360)+"deg, rgb("+rand(0,255)+","+rand(0,255)+","+rand(0,255)+"), black)";
+  p.style.animation = (i%2==0) ? "pulse 3s infinite" : "spin 10s linear infinite";
+  p.innerHTML="Sahifa #"+(i+1);
+  document.body.appendChild(p);
+  pages.push(p);
+}
+
+pages[0].classList.add("active");
+
+function show(i){
+  pages[current].classList.remove("active");
+  current=i;
+  pages[current].classList.add("active");
+}
+
+function next(){
+  if(current<TOTAL-1) show(current+1);
+}
+function prev(){
+  if(current>0) show(current-1);
+}
+</script>
+
+</body>
+</html>
